@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+
+    <title>TO DO APP</title>
+  </head>
+
+  <body class="bg-gray-100 text-gray-800">
+    <div class="flex flex-col md:flex-row min-h-screen">
+      <aside class="w-ful md:w-1/4 bg-gray-800 text-white p-6 md:p-8 space-y-8">
+        <div>
+          <h2 class="font-bold text-xl mb-4 border-b border-gray-600 pb-2">
+            Profil
+          </h2>
+          <div class="items-center space-x-4">
+            <p class="font-semibold text-lg">Beni Dalu Candra</p>
+            <p class="text-sm text-gray-400">Full Stack Web Developer</p>
+          </div>
+        </div>
+        <div>
+          <h2 class="font-bold text-lg mb-4 border-b border-gray-600 pb-2">
+            Waktu Saat Ini
+          </h2>
+          <div class="space-y-2">
+            <p id="set-date" class="text-lg text-gray-300"></p>
+            <p
+              id="set-time"
+              class="text-lg font-mono font-semibold text-white"
+            ></p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="w-full md:w-3/4 p-6 md:p-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">To Do App</h1>
+        <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+          <h3 class="text-xl font-semibold mb-4">Tambah Tugas Baru</h3>
+          <form id="task-form" class="space-y-8">
+            <textarea
+              name=""
+              id="task-input"
+              placeholder="Tulis tugas di sini.."
+              class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              rows="3"
+              required
+            ></textarea>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="task-date" class="block font-medium mb-2"
+                  >Deadline Tugas</label
+                >
+                <input
+                  type="date"
+                  id="task-date"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block font-medium mb-2">Tingkat Prioritas</label>
+                <div class="flex space-x-4 items-center h-full">
+                  <label class="flex items-center space-x-2 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="priority"
+                      value="Tinggi"
+                      class="form-radio text-red-500"
+                      required
+                    />
+                    <span
+                      class="px-3 py-1 text-sm rounded-lg bg-red-100 text-red-800"
+                      >Tinggi</span
+                    >
+                  </label>
+                  <label class="flex items-center space-x-2 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="priority"
+                      value="Medium"
+                      class="form-radio text-yellow-500"
+                      checked
+                    />
+                    <span
+                      class="px-3 py-1 text-sm rounded-lg bg-yellow-100 text-yellow-800"
+                      >Medium</span
+                    >
+                  </label>
+                  <label class="flex items-center space-x-2 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="priority"
+                      value="Rendah"
+                      class="form-radio text-green-500"
+                    />
+                    <span
+                      class="px-3 py-1 text-sm rounded-lg bg-green-100 text-green-800"
+                      >Rendah</span
+                    >
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full md:w-auto bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition flex items-center justify-center space-x-2 cursor-pointer"
+            >
+              Tambah Tugas
+            </button>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <h2 class="text-2xl font-bold mb-4">Tugas Aktif</h2>
+            <ul id="task-list" class="space-y-3"></ul>
+          </div>
+
+          <div>
+            <h2 class="text-2xl font-bold mb-4">Tugas Selesai</h2>
+            <ul id="done-list" class="space-y-3"></ul>
+          </div>
+        </div>
+        <div class="mt-8 text-right">
+          <button
+            id="delete-all"
+            class="bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition flex items-center justify-center space-x-2 ml-auto cursor-pointer"
+          >
+            Hapus Seluruh Tugas
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
